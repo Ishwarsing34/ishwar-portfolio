@@ -4,7 +4,6 @@ import BlurReveal from "./fx/BlurReveal";
 import GlowButton from "./fx/GlowButton";
 import { HeroChip, ChipStack } from "./fx/HeroChips";
 import { StatusDot } from "./fx/Primitives";
-import HeroStickers from "./HeroStickers";
 import { playSound } from "./fx/sound";
 import { LINKS } from "../links";
 import { projects } from "../data/projects";
@@ -14,8 +13,7 @@ const shipped = projects.slice(0, 4).map((p) => ({ src: p.logo, alt: p.title }))
 
 const Hero = () => {
   return (
-    <BlurReveal onLoad stagger={0.08} as="header" className="relative flex flex-col items-center pt-20 pb-10 text-center sm:pt-28">
-      <HeroStickers />
+    <BlurReveal onLoad stagger={0.08} as="header" className="flex flex-col items-center pt-20 pb-10 text-center sm:pt-28">
       <BlurReveal.Item className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
         <span className="whitespace-nowrap">Full stack developer · 22</span>
         <span aria-hidden className="hidden sm:inline">·</span>

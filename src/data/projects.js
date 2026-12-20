@@ -39,7 +39,7 @@ export const projects = [
       "ThumbGenie is an AI-powered thumbnail generator that helps creators produce optimized thumbnails in multiple aspect ratios, delivering fast, engaging, and visually strong designs instantly.",
     tech: ["React.js", "TypeScript", "MongoDB", "Node.js", "Google Gemini"],
     logo: Thumgen,
-    Git: "https://github.com/Ishwarsing34/Corsica---Upskill-YourSelf",
+    Git: "https://github.com/Ishwarsing34/ThumbGenie",
     Website: "https://thumb-genie-2ief.vercel.app",
   },
   {
