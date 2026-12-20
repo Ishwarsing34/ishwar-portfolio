@@ -15,8 +15,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="relative isolate min-h-screen bg-bg text-ink">
-      {/* Lenis fights CSS scroll-snap, so the snapping projects page uses native scroll */}
-      {location.pathname !== '/projects' && <SmoothScroll />}
+      <SmoothScroll />
       <GridBackground key={location.pathname === '/projects' ? 'columns' : 'squares'} variant={location.pathname === '/projects' ? 'columns' : 'squares'} />
       <Navbar />
       <ScrollToTop />

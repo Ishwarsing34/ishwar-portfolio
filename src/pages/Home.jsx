@@ -11,7 +11,7 @@ const Home = () => (
   <main className="mx-auto max-w-2xl px-5">
     <Hero />
     <section className="py-12">
-      <ScrollRevealText as="p" className="font-serif text-3xl leading-snug tracking-tight sm:text-4xl">
+      <ScrollRevealText as="p" className="text-balance text-center font-serif text-3xl leading-snug tracking-tight sm:text-4xl">
         Not chasing hype, chasing depth. Always hungry. Always shipping. No gatekeeping. No excuses.
       </ScrollRevealText>
     </section>

@@ -13,30 +13,30 @@ const shipped = projects.slice(0, 4).map((p) => ({ src: p.logo, alt: p.title }))
 
 const Hero = () => {
   return (
-    <BlurReveal onLoad stagger={0.08} as="header" className="pt-20 pb-10 sm:pt-28">
-      <BlurReveal.Item className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
-        <span>Full stack developer · 22</span>
-        <span aria-hidden>·</span>
-        <span className="flex items-center gap-2 text-ok">
+    <BlurReveal onLoad stagger={0.08} as="header" className="flex flex-col items-center pt-20 pb-10 text-center sm:pt-28">
+      <BlurReveal.Item className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+        <span className="whitespace-nowrap">Full stack developer · 22</span>
+        <span aria-hidden className="hidden sm:inline">·</span>
+        <span className="flex items-center gap-2 whitespace-nowrap text-ok">
           <StatusDot color="bg-ok" /> Open to work
         </span>
       </BlurReveal.Item>
 
       <BlurReveal.Item
         as="h1"
-        className="mt-6 font-serif text-4xl leading-[1.15] tracking-tight sm:text-5xl"
+        className="mt-6 max-w-[16em] text-balance font-serif text-4xl leading-[1.15] tracking-tight sm:text-5xl"
       >
         Hi, I'm Ishwarsing <HeroChip src={profile} alt="Ishwarsing Girase" rot={-6} /> Girase. I break
         things, learn fast, and ship products <ChipStack items={shipped} />{" "}
         <span className="italic text-ink-2">that actually matter.</span>
       </BlurReveal.Item>
 
-      <BlurReveal.Item as="p" className="mt-6 max-w-xl text-[15px] leading-7 text-ink-2">
+      <BlurReveal.Item as="p" className="mt-6 max-w-xl text-balance text-[15px] leading-7 text-ink-2">
         Deep into code 🧑‍💻 &amp; caffeine 🍵, anything that pushes the limits. History, coding,
         folk music, exercise and great books shaped me. Still chasing mastery.
       </BlurReveal.Item>
 
-      <BlurReveal.Item className="mt-8 flex flex-wrap items-center gap-3">
+      <BlurReveal.Item className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <GlowButton href={LINKS.cal} icon={CalendarDays}>
           Book a meet
         </GlowButton>

@@ -30,6 +30,13 @@ const Navbar = () => {
   }, []);
 
   const onProjectsPage = pathname === "/projects";
+  // scroll to a project (bento tile or side-project row) and open its row
+  const jumpTo = (p) => {
+    const id = projectId(p);
+    window.dispatchEvent(new CustomEvent("side-project-open", { detail: id }));
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  };
+
   const projectTiles = projects.map((p) => ({
     id: `tile-${p.title}`,
     label: p.title,
@@ -39,7 +46,7 @@ const Navbar = () => {
       </span>
     ),
     open: activeProject === projectId(p),
-    onClick: () => document.getElementById(projectId(p))?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    onClick: () => jumpTo(p),
   }));
 
   const groups = [
@@ -66,7 +73,7 @@ const Navbar = () => {
     { id: "p-projects", label: "Projects", group: "Pages", icon: Code, run: () => go("/projects") },
     { id: "p-about", label: "About", group: "Pages", icon: User, run: () => go("/about") },
     ...projects.map((p) => ({ id: `pr-${p.title}`, label: p.title, group: "Projects", icon: Code, keywords: p.tech.join(" "), run: () => {
-        if (onProjectsPage) document.getElementById(projectId(p))?.scrollIntoView({ behavior: "smooth" });
+        if (onProjectsPage) jumpTo(p);
         else open(p.Website);
       } })),
     { id: "l-github", label: "GitHub", group: "Links", icon: Github, run: () => open(LINKS.github) },
