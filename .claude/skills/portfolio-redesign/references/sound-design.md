@@ -4,6 +4,7 @@
 - **mihircodes.in** uses Howler.js with real files: `click.wav` (vol 0.5) on dock clicks, `mouse-click.mp3` ticks during the split-flap letter intro, and `whoosh.mp3` on transitions.
 - **ramx.in** synthesizes its sound procedurally in Web Audio (`createBufferSource`, no file fetched) and plays it on the theme toggle.
 - **siddz.com** and **chaitanya-bajpai.xyz** are silent. Silence is a valid choice; sound is a flourish, not a requirement.
+- **divyanshsharma.com** has no UI sounds, but it has an **opt-in ambient "FM radio"** in the footer. `radio.m4a` is fetched only when the visitor presses play, the speaker shows bouncing equaliser bars, and there is a volume knob. Music becomes a personality detail ("what's on while i build") rather than an interruption.
 
 ## Rules
 1. **Never autoplay.** Browsers block audio until a user gesture anyway. Create or resume the `AudioContext` on the first `pointerdown` or `keydown`.
@@ -23,6 +24,12 @@
 5. **Respect reduced motion**: if `prefers-reduced-motion` is set, default sound to off as well; many users who set it dislike sensory extras.
 6. **Throttle** repeated sounds (the same sound no more than once per 40 ms) to avoid machine-gun clicks.
 7. **Lightweight:** prefer the built-in synth (0 KB). If using files, keep each under 20 KB (short mono mp3 or ogg), put them in `/public/sounds/`, and preload them once.
+
+## Ambient music (opt-in only)
+- Only behind an explicit play button (`RadioPlayer`), with `preload="none"` so nothing downloads until pressed.
+- Loop a short, royalty-free or self-made track (≤ 2 MB, `.m4a` or `.mp3`). Never use copyrighted songs without a license.
+- Show the state clearly (equaliser bars, pause icon) and keep a volume control. Pause it if the page unloads or another media element starts.
+- UI click sounds and ambient music are independent: the sound mute toggle controls UI sounds; the radio has its own play/pause.
 
 ## Implementation
 `assets/components/sound.js` exports:

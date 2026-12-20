@@ -2,7 +2,7 @@
 
 ## Content
 - [ ] Every original link, project, job and contact detail is still present and correct.
-- [ ] No text or assets copied from the inspiration sites.
+- [ ] No text or assets copied from the inspiration sites. Testimonials are real quotes the user supplied; images are the user's own or public domain.
 - [ ] Unused components, fonts and images removed.
 
 ## Motion
@@ -11,11 +11,14 @@
 - [ ] Nothing animates `width`, `height`, `top` or `left` in loops; only `transform`, `opacity` and `filter`.
 - [ ] No content hidden for more than about 1.2 s on load; the hero is readable instantly when JS is slow (SSR or initial render shows the final text).
 - [ ] Reveal animations run once (`viewport={{ once: true }}`).
+- [ ] With Lenis: off on touch and reduced motion; inner scroll areas (palette list, terminal, modals) have `data-lenis-prevent`; route changes reset with `lenis.scrollTo(0, { immediate: true })`.
+- [ ] Canvas effects (dot matrix) pause when reduced motion is set, cap devicePixelRatio at 2, and stop their rAF loop on unmount.
 
 ## Sound
 - [ ] Nothing plays before a user gesture.
 - [ ] A mute toggle exists, persists, and defaults off on touch and reduced-motion devices.
 - [ ] No sound on plain hover. Repeats are throttled.
+- [ ] Ambient music (if any) is behind a play button, uses `preload="none"`, loops a licensed or royalty-free file, and has a volume control.
 
 ## Interaction and accessibility
 - [ ] All dock and icon buttons have `aria-label`; tooltips are not the only label.

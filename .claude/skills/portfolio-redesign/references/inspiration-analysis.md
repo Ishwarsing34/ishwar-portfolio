@@ -1,6 +1,6 @@
 # Inspiration analysis
 
-Studied hands-on on 2026-12-20 in a live browser: computed styles, stylesheets, network requests and hooked audio APIs. All four sites are Next.js on Vercel. Use these notes as **patterns** only; do not reproduce any site's content or exact look.
+Studied hands-on on 2026-12-20 in a live browser: computed styles, stylesheets, network requests and hooked audio APIs. All five sites are Next.js on Vercel. Use these notes as **patterns** only; do not reproduce any site's content or exact look.
 
 ---
 
@@ -120,21 +120,77 @@ Studied hands-on on 2026-12-20 in a live browser: computed styles, stylesheets, 
 
 ---
 
+## 5. divyanshsharma.com: "Warm Editorial Sheet"
+
+**Layout**
+- The page background is dark grey (`#262626`). The content sits on a **white rounded "sheet"** inset about 8 px from the viewport edges, so the site reads like a printed page on a desk. In dark mode the sheet turns near-black.
+- The nav floats over the sheet: a chip on the left (avatar + "New Delhi, India IN"), a centered pill (Resume, LinkedIn), a theme button, and a solid black "Call" button. While the radio plays, the nav pill also shows a small avatar.
+- **Lenis** smooth scrolling (`html.lenis`).
+
+**Type and color**
+- **Fraunces** (variable serif, light weight) for the hero and section titles, **Inter** for UI and body, **DM Mono** for uppercase micro-labels (`SELECTED`, `WRITING`, `IN THEIR WORDS`, dates).
+- One warm accent: **orange `#fa6800`** (CTA, dot matrix, heatmap, radio display). Tokens are named `--v2-page / --v2-surface / --v2-raised / --v2-ink / --v2-ink-muted / --v2-ink-faint / --v2-accent / --v2-border`.
+
+**Hero**
+- A centered serif headline in sentence case: "Hello, I'm NAME [avatar] I build AI products that hold up in production [logo stack] at startups that needed them working yesterday."
+- **Inline image chips** sized in `em` sit inside the sentence. The company logos are a **tilted, overlapping stack** (`--rot` per chip) that **fans out and straightens on hover** (`.chip-stack:hover .hero-chip`).
+- **Glowing orange CTA** ("Book a short call"). On hover the label slides away and a calendar icon slides in.
+- A "Worked at" row of small square company logos.
+- Background: faint diagonal **meteor streaks** (`meteor-drift` with CSS variables for angle, distance and opacity), and at the bottom of the hero a **canvas dot matrix** of tiny squares with scattered orange "lit" dots.
+
+**Scroll storytelling**
+- The intro line "I split my time between why anything works at all [icon] and shipping things people use [</>]" is a **scroll-linked word reveal**. Each word goes from 40% to 100% ink as you scroll, with tiny inline icons.
+- **Split diptych:** one classical painting split into two halves labelled THINK and SHIP. Both are grayscale; hovering a half restores its color and turns its label white.
+- Sections fade in with `.reveal.is-visible`, and SVG "whiteboard" drawings **ink-draw** themselves (`stroke-dashoffset` 100 → 0).
+
+**Experience**: a dashed vertical timeline with a square company logo, role, "Company · Internship", mono date range, a two-line clamped description with "MORE", and a "SHOW MORE (4)" pill.
+
+**Projects ("Here's what I have been engineering..")**
+- A serif title plus a one-line philosophy subtitle ("Most of engineering is deciding what you are willing to lose.").
+- Each project is a card with a tiny status line ("Live · 100+ learners", "Client build · live", "Top 24, …"). The card centres on a **custom animated mini-illustration of the product idea**:
+  - an arc gauge with orbiting tech nodes
+  - before/after metric cards on a red grid
+  - a row of icons with a tooltip card connected by a dashed wire (`wire-pulse`, `node-breathe`, `tip-pulse`)
+- Then a name with an underline and a two-line description. Ends with "SEE EVERYTHING (11 MORE) →".
+
+**Testimonials ("People I've actually built with.")**: each testimonial is a **letter coming out of an envelope**. It is written in a typewriter mono on lined paper with meta ("6 MONTHS · TIME TOGETHER"), a "READ ALL" link, the author's avatar, name and role, "TO: NAME" on the envelope, and a **circular postmark stamp**. A thumbnail strip of colored envelopes with prev/next arrows switches letters.
+
+**Stack**: two horizontal marquee rows of **logo cards** (icon tile + name + small subtitle, e.g. "Next.js · Web apps"), with an illustration peeking in.
+
+**Writing**: the blog is presented as a **dark book cover** ("VOL. 01 · WRITING", serif title, a dotted line chart of colored dots, "8 BLOGS"). It opens into pages with a **page-flip** and shading (`book-shade`, `book-sheet.is-flipping`, `book-single-in`).
+
+**Contact**: a soft grey card with **four illustrated avatars peeking over its top edge**, a serif line ("I love talking about AI, physics, philosophy, anything interesting. Hit me up!") and an orange "Let's Have a Chat! ↗" button.
+
+**Footer**
+- A **retro radio widget** ("NOW PLAYING · NAME FM"): a beige plastic body, a speaker grille with orange equaliser bars (`radio-bounce`), an LCD showing station, track and artist, a play button and a volume knob, with pixel-art headphones beside it. The caption is "what's on while i build" in serif italic.
+- An orange contribution heatmap with "2,347 CONTRIBUTIONS IN THE LAST YEAR".
+- Social links (GitHub, LinkedIn, X, Instagram), a text nav, and a **huge faint serif name wordmark cropped by the bottom edge**.
+
+**Sound**: there are no UI click sounds. The only audio is the **opt-in ambient radio**: `radio.m4a` is fetched only when you press play.
+
+**Accessibility**: `prefers-reduced-motion` blocks disable the illustration loops, the wire pulses and the book flip.
+
+---
+
 ## Cross-site summary
 
-| Pattern | mihir | ramx | siddz | chaitanya |
-|---|---|---|---|---|
-| Dark default | ✔ | light | light | ✔ |
-| Mono micro-labels | ✔ | ✔ | ✔ | ✔ |
-| Status dot "open to work / working" | ✔ | ✔ | – | ✔ |
-| Spotify / now playing | – | ✔ | ✔ | ✔ |
-| GitHub heatmap / count | – | – | ✔ | ✔ |
-| Bottom dock | ✔ | – | – | ✔ |
-| Cmd/Ctrl K | – | ✔ | – | – |
-| Grid / dot bg | ✔ | ✔ (cards) | ✔ | ✔ |
-| Text effect on hero | split-flap | – | scramble | – |
-| Number ticker | – | – | ✔ | – |
-| View transitions | – | ✔ | – | – |
-| UI sounds | Howler files | WebAudio synth | – | – |
-| Tooltips | – | – | ✔ | ✔ |
-| Draggable / windowed UI | – | – | – | ✔ |
+| Pattern | mihir | ramx | siddz | chaitanya | divyansh |
+|---|---|---|---|---|---|
+| Dark default | ✔ | light | light | ✔ | light sheet on dark page |
+| Mono micro-labels | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Serif display type | ✔ | – | – | – | ✔ (Fraunces) |
+| Status dot "open to work / working" | ✔ | ✔ | – | ✔ | – |
+| Spotify / now playing | – | ✔ | ✔ | ✔ | radio widget |
+| GitHub heatmap / count | – | – | ✔ | ✔ | ✔ (orange) |
+| Bottom dock | ✔ | – | – | ✔ | – |
+| Cmd/Ctrl K | – | ✔ | – | – | – |
+| Grid / dot bg | ✔ | ✔ (cards) | ✔ | ✔ | dot-matrix canvas |
+| Text effect on hero | split-flap | – | scramble | – | inline image chips |
+| Scroll-linked effects | – | – | – | – | word reveal, Lenis |
+| Number ticker | – | – | ✔ | – | – |
+| View transitions | – | ✔ | – | – | – |
+| UI sounds | Howler files | WebAudio synth | – | – | opt-in ambient track |
+| Tooltips | – | – | ✔ | ✔ | ✔ |
+| Draggable / windowed UI | – | – | – | ✔ | – |
+| Illustrated project cards | – | line-art | – | – | animated mini-scenes |
+| Testimonials | – | – | – | – | envelope letters |
