@@ -16,8 +16,8 @@
   --color-ok: var(--ok);
 }
 
-:root { --bg:#f9f9f9; --surface:#ffffff; --sunken:#f1f1f1; --ink:#100f0f; --ink-2:#5e5e5e; --ink-3:#8e8e8e; --line:#e5e5e5; --ok:#16a34a; }
-.dark { --bg:#0b0b0b; --surface:#121212; --sunken:#171717; --ink:#f0f0f0; --ink-2:#a3a3a3; --ink-3:#6b6b6b; --line:#262626; --ok:#22c55e; }
+:root { --bg:#f9f9f9; --surface:#ffffff; --sunken:#f1f1f1; --ink:#100f0f; --ink-2:#5e5e5e; --ink-3:#8e8e8e; --line:#e5e5e5; --ok:#16a34a; --accent:#16a34a; }
+.dark { --bg:#0b0b0b; --surface:#121212; --sunken:#171717; --ink:#f0f0f0; --ink-2:#a3a3a3; --ink-3:#6b6b6b; --line:#262626; --ok:#22c55e; --accent:#16a34a; }
 
 html { overflow-y: scroll; overflow-x: clip; background: var(--bg); color: var(--ink); }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
@@ -45,3 +45,12 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* projects page: snap between full-screen project sections */
+html.snap-projects { scroll-snap-type: y proximity; }

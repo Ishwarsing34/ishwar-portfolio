@@ -113,7 +113,7 @@ export default function CommandPalette({ items, open: controlled, onOpenChange }
               />
               <kbd className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-white/50">ESC</kbd>
             </div>
-            <ul id="cmdk-list" role="listbox" className="max-h-80 overflow-y-auto p-2">
+            <ul id="cmdk-list" role="listbox" data-lenis-prevent className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-white/40">No results.</li>}
               {groups.map(([g, list]) => (
                 <li key={g}>

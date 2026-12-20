@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Globe, Github, ArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Globe, Github, ArrowDown, ArrowRight } from "lucide-react";
+import ProjectShowcase from "./ProjectShowcase";
+import TechTag from "./TechTag";
 import Section from "./Section";
 import { playSound } from "./fx/sound";
 import { projects } from "../data/projects";
@@ -19,19 +22,7 @@ const ProjectCard = ({ project, index }) => (
     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.06 }}
     className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-ink-3/50"
   >
-    {/* thumbnail on grid paper */}
-    <div
-      className="relative grid h-32 place-items-center border-b border-line bg-sunken"
-      style={{
-        backgroundImage:
-          "linear-gradient(color-mix(in oklab, currentColor 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, currentColor 6%, transparent) 1px, transparent 1px)",
-        backgroundSize: "16px 16px",
-      }}
-    >
-      <div className="grid size-16 place-items-center rounded-2xl border border-line bg-white shadow-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-4deg]">
-        <img src={project.logo} alt="" className="max-h-[70%] max-w-[70%] object-contain" />
-      </div>
-    </div>
+    <ProjectShowcase project={project} className="rounded-none border-0 border-b shadow-none" />
 
     <div className="flex flex-1 flex-col p-5">
       <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
@@ -39,9 +30,7 @@ const ProjectCard = ({ project, index }) => (
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {project.tech.map((t) => (
-          <span key={t} className="rounded-md border border-line bg-sunken px-2 py-0.5 font-mono text-[11px] text-ink-2">
-            {t}
-          </span>
+          <TechTag key={t}>{t}</TechTag>
         ))}
       </div>
 
@@ -69,7 +58,7 @@ const ProjectCard = ({ project, index }) => (
   </motion.article>
 );
 
-const ProofOfWork = ({ title = "Things I've built" }) => {
+const ProofOfWork = ({ title = "Things I've built", showAllLink = true }) => {
   const [activeTab, setActiveTab] = useState("fullstack");
   const [visibleCount, setVisibleCount] = useState(2);
 
@@ -110,8 +99,8 @@ const ProofOfWork = ({ title = "Things I've built" }) => {
         </AnimatePresence>
       </motion.div>
 
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
       {visibleCount < filtered.length && (
-        <div className="mt-8 flex justify-center">
           <button
             onClick={() => {
               playSound("pop");
@@ -122,8 +111,18 @@ const ProofOfWork = ({ title = "Things I've built" }) => {
             Load more
             <ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" />
           </button>
-        </div>
       )}
+        {showAllLink && (
+          <Link
+            to="/projects"
+            onClick={() => playSound("whoosh")}
+            className="group inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-ink-2 underline-offset-4 transition hover:text-ink hover:underline"
+          >
+            View all projects
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        )}
+      </div>
     </Section>
   );
 };

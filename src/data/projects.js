@@ -7,6 +7,13 @@ import invoice from "../assets/invoice.png";
 import expenspo from "../assets/expensologo.png"
 import shorturlogo from "../assets/urlshort.png"
 
+// screenshots of the live sites (projects without one show their logo instead)
+import shotCorsica from "../assets/shots/corsica.webp";
+import shotInvoice from "../assets/shots/e-invoice.webp";
+import shotAuth from "../assets/shots/mern-auth.webp";
+import shotShort from "../assets/shots/short-me.webp";
+import shotSticky from "../assets/shots/sticky-notes.webp";
+
 export const projects = [
   {
     title: "Corsica",
@@ -15,6 +22,7 @@ export const projects = [
       "Corsica is a modern EdTech platform where users explore courses, preview lectures, and follow structured learning paths designed to help developers upskill efficiently across tech domains.",
     tech: ["React.js", "Redux", "React Context API", "JavaScript"],
     logo: corsica,
+    shot: shotCorsica,
     Git: "https://github.com/Ishwarsing34/Corsica---Upskill-YourSelf",
     Website: "https://corsica-upskill-your-self-xlab.vercel.app",
   },
@@ -45,6 +53,7 @@ export const projects = [
       "E-Bill is a modern invoice management system built with React and Redux Toolkit, allowing users to efficiently create, manage, and track invoices with structured state handling.",
     tech: ["React", "Tailwind", "Redux Toolkit"],
     logo: invoice,
+    shot: shotInvoice,
     Git: "https://github.com/Ishwarsing34/Invoice-Generator",
     Website: "https://invoice-generator-omega-ashy.vercel.app/",
   },
@@ -55,6 +64,7 @@ export const projects = [
       "MERN Auth is a production-ready authentication system built using the MERN stack, implementing secure login flows, email verification, password resets, and real-world security practices.",
     tech: ["React", "Nodejs", "Nodemailer", "MongoDB"],
     logo: mernauth,
+    shot: shotAuth,
     Git: "https://github.com/Ishwarsing34/Mern-Auth",
     Website: "https://mern-auth-xv8l.vercel.app/",
   },
@@ -75,6 +85,7 @@ export const projects = [
       "Sticky Notes is a lightweight task management app allowing users to create, manage, and organize notes with smooth UI interactions and animation-driven visual feedback.",
     tech: ["React", "Framer Motion"],
     logo: sticky,
+    shot: shotSticky,
     Git: "https://github.com/Ishwarsing34/Sticky-Notes",
     Website: "https://sticky-notes-chi.vercel.app/",
   },
@@ -85,8 +96,12 @@ export const projects = [
     "Short Me is a URL shortening application that allows users to convert long URLs into clean, shareable short links and instantly generate QR codes for quick access. It provides fast redirection, smooth UI interactions, and seamless link management.",
   tech: ["React", "Node.js", "Express", "MongoDB", "QR Code Generator"],
   logo: shorturlogo,
+    shot: shotShort,
   Git: "https://github.com/Ishwarsing34/SHORTME", 
   Website: "https://shortme-a8oc.vercel.app",
 },
 
 ];
+
+/** DOM id of a project's section on the /projects page. */
+export const projectId = (p) => `project-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;

@@ -30,8 +30,46 @@ Animate only `opacity`, `transform` and `filter`. Wrap the app in `<MotionConfig
 | 19 | **Card hover**: `y -2`, border brightens, image `scale 1.03` inside `overflow-hidden` | all | Project cards | Tailwind only |
 | 20 | **Bottom fade mask** | ramx | Long scroll pages | Tailwind only |
 | 21 | **Rotating quote with dot pager**: `AnimatePresence` cross-fade every 6 s | chaitanya | Widget, footer | small custom |
+| 22 | **Smooth scroll (Lenis)**: `lerp 0.1`, off on touch and reduced motion | divyansh | Long single-page portfolios | `SmoothScroll` |
+| 23 | **Scroll-linked word reveal**: each word's opacity 0.25 → 1 mapped to scroll progress | divyansh | One intro or manifesto line | `ScrollRevealText` |
+| 24 | **Inline hero chips**: `em`-sized avatar and logos inside the headline; the logo stack is tilted and fans out on hover | divyansh | Hero sentence | `HeroChips` |
+| 25 | **CTA label to icon swap**: the label slides up and out while an icon slides in; accent glow shadow | divyansh | Primary CTA | `GlowButton` |
+| 26 | **Meteor streaks**: thin gradient lines drifting diagonally, opacity 0.1–0.3 | divyansh | Hero background | `Meteors` |
+| 27 | **Dot-matrix canvas**: tiny squares, a few accent dots twinkle, dots near the cursor light up, masked to fade upward | divyansh | Bottom of hero, section divider | `DotMatrix` |
+| 28 | **Split diptych**: one image in two labelled halves, grayscale until hovered | divyansh | About or philosophy | `SplitDiptych` |
+| 29 | **SVG ink-draw**: `pathLength 0→1` (or `stroke-dashoffset`) on reveal, about 0.6 s | divyansh | Hand-drawn diagrams, signatures, underlines | `motion.path` |
+| 30 | **Looping mini-illustration per project**: orbiting nodes, pulsing wires (`stroke-dashoffset` loop), breathing nodes | divyansh | Project cards without screenshots | custom SVG + CSS |
+| 31 | **Letter from envelope**: the letter springs up out of the envelope, slight rotation; thumbnail strip | divyansh | Testimonials | `LetterCarousel` |
+| 32 | **Book page flip**: `rotateY` 0 → -180° with `preserve-3d` + a shading gradient peaking mid-flip | divyansh | Blog or "writing" teaser | custom (see snippet) |
+| 33 | **Peeking avatars**: illustrated heads translate up from behind a card on reveal, staggered | divyansh | Contact card | `motion` + `overflow-hidden` wrapper |
+| 34 | **Oversized footer wordmark** cropped by the page edge, fading up | divyansh | Footer | `FooterWordmark` |
+| 35 | **Logo-card marquee**: two rows of icon + name + subtitle cards, opposite directions | divyansh | Stack section | `.marquee` CSS |
 
 ## Snippets
+
+**Book page flip (writing teaser)**
+```jsx
+<div className="[perspective:1600px]">
+  <motion.div
+    className="relative origin-left [transform-style:preserve-3d]"
+    animate={{ rotateY: open ? -180 : 0 }}
+    transition={{ duration: 0.9, ease: [0.45, 0.05, 0.2, 1] }}
+  >
+    <div className="[backface-visibility:hidden]">{cover}</div>
+    <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">{firstPage}</div>
+    <motion.div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent"
+      animate={{ opacity: [0, 1, 0] }} transition={{ duration: 0.9 }} key={String(open)} />
+  </motion.div>
+</div>
+```
+
+**Pulsing wire between nodes (project mini-illustration)**
+```css
+@keyframes wire-pulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.wire{stroke-dasharray:4 6;animation:wire-pulse 3.4s linear infinite}
+@keyframes node-breathe{50%{transform:scale(1.08)}}
+.node{transform-box:fill-box;transform-origin:center;animation:node-breathe 2.8s ease-in-out infinite}
+```
 
 **Route transition (React Router / Vite)**
 ```jsx
