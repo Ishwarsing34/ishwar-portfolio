@@ -107,7 +107,9 @@ function DockItem({ item, mouseX, magnify, showLabel }) {
         onClick={handle}
         aria-label={item.label}
         aria-current={item.active ? "page" : undefined}
-        style={magnify && !expanded ? { width: size, height: size } : undefined}
+        // Always pass the size: if it were dropped when the item expands, the last magnified
+        // width/height would stay inline and clip the label.
+        style={magnify ? (expanded ? { width: "auto", height: base } : { width: size, height: size }) : undefined}
         whileTap={{ scale: 0.92 }}
         className={`relative flex h-10 min-w-10 items-center justify-center gap-2 rounded-xl text-white/70 transition-colors hover:text-white
                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40

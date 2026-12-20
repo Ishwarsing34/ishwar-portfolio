@@ -16,7 +16,7 @@ const About = () => (
     <BlurReveal onLoad stagger={0.08} as="header" className="pt-20 pb-6 sm:pt-28">
       <BlurReveal.Item><Label className="text-ink-3">About me</Label></BlurReveal.Item>
       <BlurReveal.Item as="h1" className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-        Ishwarsing's <span className="font-serif font-normal italic">journey</span>
+        Ishwarsingh's <span className="font-serif font-normal italic">journey</span>
       </BlurReveal.Item>
       <BlurReveal.Item as="p" className="mt-4 font-mono text-sm text-ink-3">
         <ScrambleText text="Curiosity → Obsession → Discipline" hover />

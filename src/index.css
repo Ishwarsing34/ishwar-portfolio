@@ -51,3 +51,5 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+@keyframes sticker-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
