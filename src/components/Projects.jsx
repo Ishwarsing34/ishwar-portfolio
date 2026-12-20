@@ -1,22 +1,26 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect } from "react";
+import { Hammer } from "lucide-react";
 import BlurReveal from "./fx/BlurReveal";
 import BentoGrid from "./BentoGrid";
+import SideProjects from "./SideProjects";
 import Footer from "./Footer";
-import { playSound } from "./fx/sound";
-import { projects } from "../data/projects";
+import { mainProjects, sideProjects } from "../data/projects";
 
-const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "fullstack", label: "Full stack" },
-  { id: "frontend", label: "Frontend" },
-];
+/** Placeholder for the main grid until projects are marked `featured: true`. */
+function ComingSoon() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line bg-surface/60 px-6 py-14 text-center">
+      <span className="grid size-10 place-items-center rounded-xl border border-line bg-sunken text-ink-2">
+        <Hammer size={18} />
+      </span>
+      <p className="font-serif text-2xl italic">Main projects are on the way.</p>
+      <p className="max-w-sm text-sm text-ink-2">Currently building them. Until then, here's everything else I've shipped.</p>
+    </div>
+  );
+}
 
 function Projects() {
-  const [filter, setFilter] = useState("all");
-  const items = filter === "all" ? projects : projects.filter((p) => p.type === filter);
-
-  // tell the dock which tile is in view; follow /projects#project-x deep links
+  // tell the dock which project is in view; deep links like /projects#project-corsica
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) =>
@@ -27,20 +31,14 @@ function Projects() {
     );
     const t = setTimeout(() => {
       document.querySelectorAll("[data-project]").forEach((el) => obs.observe(el));
-      if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "center" });
+      const hash = window.location.hash.slice(1);
+      if (hash) document.getElementById(hash)?.scrollIntoView({ block: "center" });
     }, 50);
     return () => {
       clearTimeout(t);
       obs.disconnect();
       window.dispatchEvent(new CustomEvent("project-active", { detail: null }));
     };
-  }, [filter]);
-
-  // dock tiles call this when the project is hidden by the current filter
-  useEffect(() => {
-    const show = () => setFilter("all");
-    window.addEventListener("projects-show-all", show);
-    return () => window.removeEventListener("projects-show-all", show);
   }, []);
 
   return (
@@ -53,37 +51,15 @@ function Projects() {
           Building products. Shipping features.{" "}
           <span className="font-medium text-ink">Watching ideas turn into something real.</span>
         </BlurReveal.Item>
-        <BlurReveal.Item className="mt-8 flex items-center justify-between gap-4">
-          <div role="tablist" className="inline-flex rounded-lg border border-line bg-surface p-1">
-            {FILTERS.map((f) => {
-              const active = filter === f.id;
-              const count = f.id === "all" ? projects.length : projects.filter((p) => p.type === f.id).length;
-              return (
-                <button
-                  key={f.id}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    if (!active) playSound("click");
-                    setFilter(f.id);
-                  }}
-                  className={`relative rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? "text-bg" : "text-ink-2 hover:text-ink"}`}
-                >
-                  {active && (
-                    <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-md bg-ink" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
-                  )}
-                  <span className="relative">
-                    {f.label} <span className="font-mono text-[11px] opacity-60">{count}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3 sm:block">Hover a tile for details</span>
-        </BlurReveal.Item>
       </BlurReveal>
 
-      <BentoGrid items={items} />
+      <BlurReveal>{mainProjects.length ? <BentoGrid items={mainProjects} /> : <ComingSoon />}</BlurReveal>
+
+      {sideProjects.length > 0 && (
+        <BlurReveal className="mx-auto mt-16 max-w-2xl">
+          <SideProjects items={sideProjects} />
+        </BlurReveal>
+      )}
 
       <div className="mx-auto max-w-2xl">
         <Footer />
@@ -91,5 +67,6 @@ function Projects() {
     </main>
   );
 }
+
 
 export default Projects;

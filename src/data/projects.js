@@ -14,10 +14,15 @@ import shotAuth from "../assets/shots/mern-auth.webp";
 import shotShort from "../assets/shots/short-me.webp";
 import shotSticky from "../assets/shots/sticky-notes.webp";
 
+/**
+ * All projects. `featured: true` puts a project in the main Projects grid;
+ * everything else is listed under "Mini / Side projects". Optional: `year`, `shot`.
+ */
 export const projects = [
   {
     title: "Corsica",
     type: "frontend",
+    featured: false,
     description:
       "Corsica is a modern EdTech platform where users explore courses, preview lectures, and follow structured learning paths designed to help developers upskill efficiently across tech domains.",
     tech: ["React.js", "Redux", "React Context API", "JavaScript"],
@@ -29,6 +34,7 @@ export const projects = [
   {
     title: "ThumbGenie",
     type: "fullstack",
+    featured: false,
     description:
       "ThumbGenie is an AI-powered thumbnail generator that helps creators produce optimized thumbnails in multiple aspect ratios, delivering fast, engaging, and visually strong designs instantly.",
     tech: ["React.js", "TypeScript", "MongoDB", "Node.js", "Google Gemini"],
@@ -39,6 +45,7 @@ export const projects = [
   {
     title: "Expenso",
     type: "fullstack",
+    featured: false,
     description:
       "Expenso is a full-stack finance management app that enables users to track expenses, monitor income trends, and visualize financial insights through interactive dashboards and reports.",
     tech: ["React", "Nodejs", "MongoDB", "Recharts"],
@@ -49,6 +56,7 @@ export const projects = [
   {
     title: "E-Invoice",
     type: "frontend",
+    featured: false,
     description:
       "E-Bill is a modern invoice management system built with React and Redux Toolkit, allowing users to efficiently create, manage, and track invoices with structured state handling.",
     tech: ["React", "Tailwind", "Redux Toolkit"],
@@ -60,6 +68,7 @@ export const projects = [
   {
     title: "Mern Auth",
     type: "fullstack",
+    featured: false,
     description:
       "MERN Auth is a production-ready authentication system built using the MERN stack, implementing secure login flows, email verification, password resets, and real-world security practices.",
     tech: ["React", "Nodejs", "Nodemailer", "MongoDB"],
@@ -71,6 +80,7 @@ export const projects = [
   {
     title: "TeamWork",
     type: "fullstack",
+    featured: false,
     description:
       "TeamWork is a collaborative project management platform enabling teams to manage tasks, organize workspaces, assign responsibilities, and automate notifications for streamlined productivity.",
     tech: ["React", "Nodejs", "Inngest", "Postgres", "Prisma", "Clerk"],
@@ -81,6 +91,7 @@ export const projects = [
   {
     title: "Sticky-Notes",
     type: "frontend",
+    featured: false,
     description:
       "Sticky Notes is a lightweight task management app allowing users to create, manage, and organize notes with smooth UI interactions and animation-driven visual feedback.",
     tech: ["React", "Framer Motion"],
@@ -92,6 +103,7 @@ export const projects = [
   {
   title: "Short Me",
   type: "fullstack",
+  featured: false,
   description:
     "Short Me is a URL shortening application that allows users to convert long URLs into clean, shareable short links and instantly generate QR codes for quick access. It provides fast redirection, smooth UI interactions, and seamless link management.",
   tech: ["React", "Node.js", "Express", "MongoDB", "QR Code Generator"],
@@ -105,3 +117,6 @@ export const projects = [
 
 /** DOM id of a project's section on the /projects page. */
 export const projectId = (p) => `project-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+export const mainProjects = projects.filter((p) => p.featured);
+export const sideProjects = projects.filter((p) => !p.featured);

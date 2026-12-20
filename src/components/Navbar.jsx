@@ -30,13 +30,13 @@ const Navbar = () => {
   }, []);
 
   const onProjectsPage = pathname === "/projects";
-  // scroll to a project's tile, clearing the filter first if it hides that tile
+  // scroll to a project (bento tile or side-project row) and open its row
   const jumpTo = (p) => {
-    const scroll = () => document.getElementById(projectId(p))?.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (document.getElementById(projectId(p))) return scroll();
-    window.dispatchEvent(new Event("projects-show-all"));
-    setTimeout(scroll, 500);
+    const id = projectId(p);
+    window.dispatchEvent(new CustomEvent("side-project-open", { detail: id }));
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
   };
+
   const projectTiles = projects.map((p) => ({
     id: `tile-${p.title}`,
     label: p.title,
