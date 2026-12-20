@@ -26,7 +26,7 @@ const Hero = () => {
         as="h1"
         className="mt-6 max-w-[16em] text-balance font-serif text-4xl leading-[1.15] tracking-tight sm:text-5xl"
       >
-        Hi, I'm Ishwarsingh <HeroChip src={profile} alt="Ishwarsingh Girase" rot={-6} /> Girase. I break
+        Hi, I'm Ishwarsingh <HeroChip src={profile} alt="Ishwarsingh" rot={-6} />. I break
         things, learn fast, and ship products <ChipStack items={shipped} />{" "}
         <span className="italic text-ink-2">that actually matter.</span>
       </BlurReveal.Item>
