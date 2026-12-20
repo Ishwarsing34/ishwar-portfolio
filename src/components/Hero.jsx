@@ -1,115 +1,62 @@
-import profile from '../assets/user-image3.jpeg';
-import { motion } from "framer-motion";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
-  show: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
-  }
-};
+import profile from "../assets/user-image3.jpeg";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
+import BlurReveal from "./fx/BlurReveal";
+import SplitFlapText from "./fx/SplitFlapText";
+import { StatusDot } from "./fx/Primitives";
+import { playSound } from "./fx/sound";
+import { LINKS } from "../links";
 
 const Hero = () => {
   return (
-    <motion.section
-      variants={containerVariants}
-      initial="hidden"
-      animate="show"
-      className="min-h-screen flex flex-col items-center justify-center text-center px-4 pb-25"
-    >
-     
-      {/* Avatar */}
-      <motion.img
-        variants={itemVariants}
-        src={profile}
-        alt="profile"
-        className="w-24 h-24 sm:w-28 sm:h-28 rounded-full mb-6 object-cover"
-      />
+    <BlurReveal onLoad stagger={0.08} as="header" className="pt-20 pb-10 sm:pt-28">
+      <BlurReveal.Item className="flex items-center gap-4">
+        <img
+          src={profile}
+          alt="Ishwarsing Girase"
+          className="size-16 rounded-xl border border-line object-cover sm:size-20"
+        />
+        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+          <p>Full stack developer · 22</p>
+          <p className="mt-1.5 flex items-center gap-2 text-ok">
+            <StatusDot color="bg-ok" /> Open to work
+          </p>
+        </div>
+      </BlurReveal.Item>
 
-      {/* Heading */}
-      <motion.h1
-        variants={itemVariants}
-        className="text-3xl sm:text-6xl font-bold mb-6"
-      >
-        Hi, I'm Ishwarsing Girase
-      </motion.h1>
+      <BlurReveal.Item as="h1" className="mt-8 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+        <span className="block font-serif text-3xl font-normal italic text-ink-2 sm:text-4xl">Hi, I'm</span>
+        <SplitFlapText text="ISHWARSING" className="font-mono" delay={0.4} />{" "}
+        <span className="text-ink-2">Girase</span>
+      </BlurReveal.Item>
 
-      {/* Description */}
-      <motion.p
-        variants={itemVariants}
-        className="max-w-2xl text-neutral-600 text-base sm:text-lg leading-relaxed mb-8"
-      >
-        22, I break things, learn fast, and make shit happen. Deep into code🧑‍💻 & Caffeine🍵
-        anything that pushes the limits. History, coding, folk music, exercise and great books shaped me.
-        Still chasing mastery.
-      </motion.p>
+      <BlurReveal.Item as="p" className="mt-6 max-w-xl text-[15px] leading-7 text-ink-2">
+        I break things, learn fast, and make shit happen. Deep into code 🧑‍💻 &amp; caffeine 🍵,
+        anything that pushes the limits. History, coding, folk music, exercise and great books
+        shaped me. Still chasing mastery.
+      </BlurReveal.Item>
 
-      {/* Buttons */}
-      <motion.div
-        variants={itemVariants}
-        className="flex gap-4 flex-wrap justify-center"
-      >
+      <BlurReveal.Item className="mt-8 flex flex-wrap gap-3">
         <a
-          href="https://cal.com/ishwarsing-girase-6fog36"
+          href={LINKS.cal}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => playSound("click")}
+          className="group inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-bg transition hover:opacity-90 active:scale-[0.98]"
         >
-          <button
-            className="
-              cursor-pointer
-              bg-neutral-900
-              text-white
-              px-5
-              py-2.5
-              rounded-lg
-              text-sm
-              font-medium
-              shadow-sm
-              hover:bg-black
-              transition
-            "
-          >
-            Book a meet
-          </button>
+          <CalendarDays size={15} /> Book a meet
         </a>
-
         <a
-          href="https://x.com/dev_Ishwarsing"
+          href={LINKS.x}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => playSound("click")}
+          className="group inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium transition hover:border-ink-3 active:scale-[0.98]"
         >
-          <button
-            className="
-              cursor-pointer
-              bg-neutral-900
-              text-white
-              px-5
-              py-2.5
-              rounded-lg
-              text-sm
-              font-medium
-              shadow-sm
-              hover:bg-black
-              transition
-            "
-          >
-            Get in touch
-          </button>
+          Get in touch
+          <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
-      </motion.div>
-
-    </motion.section>
+      </BlurReveal.Item>
+    </BlurReveal>
   );
 };
 

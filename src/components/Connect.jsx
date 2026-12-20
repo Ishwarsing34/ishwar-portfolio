@@ -1,172 +1,64 @@
-import { MessageCircle, Linkedin } from "lucide-react";
+import { CalendarDays, Linkedin, ArrowUpRight } from "lucide-react";
+import Section from "./Section";
+import { playSound } from "./fx/sound";
+import { LINKS } from "../links";
 
-const Connect = () => {
-  return (
-    <section className="py-10">
+const XIcon = (props) => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden {...props}>
+    <path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z" />
+  </svg>
+);
 
-      <div className="max-w-3xl mx-auto px-4">
+const channels = [
+  { label: "Book a meet", href: LINKS.cal, icon: <CalendarDays size={14} /> },
+  { label: "DM on X", href: LINKS.x, icon: <XIcon />, hint: "recommended" },
+  { label: "LinkedIn", href: LINKS.linkedin, icon: <Linkedin size={14} /> },
+];
 
-        {/* Title */}
-        <h2 className="text-3xl font-semibold text-center mb-10">
-          Say Hello
-        </h2>
+const field =
+  "w-full rounded-lg border border-line bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-ink-3 focus:border-ink-3 focus:ring-4 focus:ring-ink/5";
 
-        {/* DM Recommendation */}
-        
-        <p className="text-neutral-700 mb-6">
-          x dm is recommended
-        </p>
+const Connect = () => (
+  <Section label="Contact" title="Say hello">
+    <p className="mb-5 text-[15px] text-ink-2">An X DM is the fastest way to reach me.</p>
 
-        {/* Buttons */}
-        <div className="flex flex-wrap gap-4 mb-12">
+    <div className="mb-10 flex flex-wrap gap-2">
+      {channels.map((c) => (
+        <a
+          key={c.label}
+          href={c.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => playSound("click")}
+          className="group inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium transition hover:border-ink-3/60 active:scale-[0.98]"
+        >
+          {c.icon}
+          {c.label}
+          {c.hint && <span className="rounded bg-ok/10 px-1.5 py-0.5 font-mono text-[10px] text-ok">{c.hint}</span>}
+          <ArrowUpRight size={13} className="text-ink-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      ))}
+    </div>
 
-          {/* Book a meet */}
-
-          <a href="https://cal.com/ishwarsing-girase-6fog36"
-           target="_blank"
-            rel="noopener noreferrer"
-          
-          >
-              <button
-            className="cursor-pointer
-              flex items-center gap-2
-              bg-emerald-500
-              text-white
-              text-sm
-              font-medium
-              px-5 py-2.5
-              rounded-lg
-              hover:bg-emerald-600
-              transition
-            "
-          >
-            <MessageCircle size={16} />
-            book a meet
-          </button>
-
-          </a>
-        
-
-          {/* X Button */}
-          <a
-            href="https://x.com/dev_Ishwarsing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <button
-              className=" cursor-pointer
-                flex items-center gap-2
-                bg-sky-500
-                text-white
-                text-sm
-                font-medium
-                px-5 py-2.5
-                rounded-lg
-                hover:bg-sky-600
-                transition
-              "
-            >
-              dm on x
-            </button>
-          </a>
-
-          {/* LinkedIn Button */}
-          <a
-            href="https://www.linkedin.com/in/ishwarsing-girase-33a036232/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <button
-              className=" cursor-pointer
-                flex items-center gap-2
-                bg-[#0A66C2]
-                text-white
-                text-sm
-                font-medium
-                px-5 py-2.5
-                rounded-lg
-                hover:bg-[#004182]
-                transition
-              "
-            >
-              <Linkedin size={16} />
-              linkedin
-            </button>
-          </a>
-
-        </div>
-
-        {/* Email Section */}
-        <p className="text-neutral-700 mb-4">
-          you can mail also
-        </p>
-
-        <div className="space-y-6">
-
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              Your Email
-            </label>
-            <input
-              type="email"
-              placeholder="johndoe69@xyz.com"
-              className="
-                w-full
-                border border-neutral-400
-                rounded-lg
-                px-4 py-3
-                focus:outline-none
-                focus:ring-2
-                focus:ring-neutral-800
-              "
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              Your message
-            </label>
-            <textarea
-              rows="5"
-              placeholder="Type your message here."
-              className="
-                w-full
-                border border-neutral-400
-                rounded-lg
-                px-4 py-3
-                resize-none
-                focus:outline-none
-                focus:ring-2
-                focus:ring-neutral-800
-              "
-            />
-          </div>
-
-          {/* Submit Button */}
-          <button
-            className="
-              w-full
-              bg-neutral-900
-              text-white
-              font-medium
-              py-3
-              rounded-lg
-              hover:bg-black
-              transition
-              cursor-pointer
-            "
-          >
-            Send message
-          </button>
-
-        </div>
-
+    <p className="mb-4 text-sm text-ink-2">Or drop a message:</p>
+    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+      <div>
+        <label htmlFor="c-email" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Your email</label>
+        <input id="c-email" type="email" placeholder="johndoe69@xyz.com" className={field} />
       </div>
-
-
-
-    </section>
-  );
-};
+      <div>
+        <label htmlFor="c-msg" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Your message</label>
+        <textarea id="c-msg" rows="5" placeholder="Type your message here." className={`${field} resize-none`} />
+      </div>
+      <button
+        type="submit"
+        onClick={() => playSound("click")}
+        className="w-full rounded-lg bg-ink py-3 text-sm font-medium text-bg transition hover:opacity-90 active:scale-[0.99]"
+      >
+        Send message
+      </button>
+    </form>
+  </Section>
+);
 
 export default Connect;

@@ -1,15 +1,6 @@
-import {
-  Code2,
-  FileJson,
-  Atom,
-  Smartphone,
-  Figma,
-  Database,
-  Server,
-  Cloud,
-  Box,
-  Layers,
-} from "lucide-react";
+import { Code2, FileJson, Atom, Smartphone, Figma, Database, Server, Cloud, Box, Layers } from "lucide-react";
+import Section from "./Section";
+import BlurReveal from "./fx/BlurReveal";
 
 const skills = [
   { name: "JavaScript", icon: Code2 },
@@ -28,58 +19,24 @@ const skills = [
   { name: "Redux", icon: Layers },
 ];
 
-const Skills = () => {
-  return (
-    <section className="py-16 sm:py-20 md:py-24">
-
-      {/* Title */}
-      <h2 className="
-        text-2xl
-        sm:text-3xl
-        md:text-4xl
-        font-semibold
-        text-center
-        mb-10 sm:mb-12
-      ">
-        Skills
-      </h2>
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-
-        <div className="
-          flex flex-wrap
-          justify-center
-          gap-3 sm:gap-4 md:gap-5
-        ">
-          {skills.map((skill, index) => {
-            const Icon = skill.icon;
-            return (
-              <span
-                key={index}
-                className="
-                  flex items-center gap-2
-                  bg-neutral-900
-                  text-white
-                  text-xs sm:text-sm
-                  font-medium
-                  px-3 sm:px-4
-                  py-1.5 sm:py-2
-                  rounded-md
-                  shadow-sm
-                  hover:bg-black
-                  transition
-                "
-              >
-                <Icon size={14} className="sm:w-4 sm:h-4" />
-                {skill.name}
-              </span>
-            );
-          })}
-        </div>
-
-      </div>
-    </section>
-  );
-};
+const Skills = () => (
+  <Section label="Stack" title="Tools I use">
+    <BlurReveal stagger={0.03} className="flex flex-wrap gap-2">
+      {skills.map(({ name, icon: Icon }) => (
+        <BlurReveal.Item
+          key={name}
+          as="span"
+          y={6}
+          blur={4}
+          whileHover={{ y: -2 }}
+          className="inline-flex cursor-default items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1 text-sm text-ink-2 transition-colors hover:border-ink-3/60 hover:text-ink"
+        >
+          <Icon size={14} strokeWidth={1.8} />
+          {name}
+        </BlurReveal.Item>
+      ))}
+    </BlurReveal>
+  </Section>
+);
 
 export default Skills;

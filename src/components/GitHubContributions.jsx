@@ -1,41 +1,25 @@
-import {GitHubCalendar} from "react-github-calendar";
+import { GitHubCalendar } from "react-github-calendar";
+import Section from "./Section";
+import useTheme from "../hooks/useTheme";
 
 const GitHubContributions = () => {
+  const theme = useTheme();
   return (
-    <section className="py-24">
-
-      <h2 className="text-3xl font-semibold text-center mb-12">
-        GitHub Contributions
-      </h2>
-
-      <div className="max-w-4xl mx-auto px-4">
-
-       <div className="flex justify-center  origin-top">
-
-                <GitHubCalendar
-                    username="Ishwarsing34"
-                    blockSize={12}
-                    blockMargin={3}
-                    fontSize={14}
-                    colorScheme="light"
-                    theme={{
-                    light: [
-                        "#696969",
-                        "#d8b4fe",
-                        "#c084fc",
-                        "#a855f7",
-                        "#6b21a8",
-                    ],
-                    }}
-
-                />
-
-</div>
-
-
+    <Section label="Activity" title="GitHub contributions">
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface p-4 text-ink-2">
+        <GitHubCalendar
+          username="Ishwarsing34"
+          blockSize={10}
+          blockMargin={3}
+          fontSize={12}
+          colorScheme={theme}
+          theme={{
+            light: ["#ebebeb", "#d8b4fe", "#c084fc", "#a855f7", "#6b21a8"],
+            dark: ["#1c1c1c", "#3b1d5c", "#6b21a8", "#a855f7", "#d8b4fe"],
+          }}
+        />
       </div>
-
-    </section>
+    </Section>
   );
 };
 
