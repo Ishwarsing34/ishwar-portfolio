@@ -1,15 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
+/** Jump to the top on route change (through Lenis when smooth scroll is active). */
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "smooth", // use "smooth" if you want animation
-    });
+    if (window.lenis) window.lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo({ top: 0, left: 0 });
   }, [pathname]);
 
   return null;

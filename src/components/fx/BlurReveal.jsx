@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -24,6 +24,8 @@ export default function BlurReveal({
   ...rest
 }) {
   const Comp = motion[as] ?? motion.div;
+  // reduced motion: render in place, no fade, rise or blur
+  const reduce = useReducedMotion();
   const trigger = onLoad ? { animate: "show" } : { whileInView: "show", viewport: { once, margin: "-10% 0px" } };
 
   if (stagger) {
@@ -42,7 +44,7 @@ export default function BlurReveal({
   return (
     <Comp
       className={className}
-      initial={{ opacity: 0, y, filter: `blur(${blur}px)` }}
+      initial={reduce ? false : { opacity: 0, y, filter: `blur(${blur}px)` }}
       {...(onLoad
         ? { animate: { opacity: 1, y: 0, filter: "blur(0px)" } }
         : { whileInView: { opacity: 1, y: 0, filter: "blur(0px)" }, viewport: { once, margin: "-10% 0px" } })}
@@ -56,6 +58,14 @@ export default function BlurReveal({
 
 function Item({ children, as = "div", y = 12, blur = 8, className, ...rest }) {
   const Comp = motion[as] ?? motion.div;
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return (
+      <Comp className={className} variants={{ hidden: {}, show: {} }} {...rest}>
+        {children}
+      </Comp>
+    );
+  }
   return (
     <Comp
       className={className}
