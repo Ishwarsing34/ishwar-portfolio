@@ -35,24 +35,31 @@ export default function ThemeToggle({ className = "" }) {
     playSound("toggle", { on: next === "dark" });
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || reduce) return setTheme(next);
+    // Background tabs don't render frames, so a transition there stalls or times out: switch instantly.
+    if (!document.startViewTransition || reduce || document.visibilityState !== "visible") return setTheme(next);
 
     const x = e.clientX || window.innerWidth / 2;
     const y = e.clientY || 0;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-    const vt = document.startViewTransition(() => {
+    const apply = () => {
       flushSync(() => setTheme(next));
       const root = document.documentElement;
       root.classList.remove("light", "dark");
       root.classList.add(next);
-    });
-    vt.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 500, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" }
-      );
-    });
+    };
+    const vt = document.startViewTransition(apply);
+    vt.ready
+      .then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: 500, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      })
+      .catch(() => {}); // skipped (e.g. another transition started): the DOM update still runs
+    // If the update callback itself failed or timed out, make sure the theme still lands.
+    vt.updateCallbackDone.catch(apply);
+    vt.finished.catch(() => {});
   };
 
   return (
