@@ -1,0 +1,24 @@
+/* Paste into the global stylesheet (after @import "tailwindcss"). */
+
+@keyframes float { 0%,100% { transform: translate(0,0) } 33% { transform: translate(30px,-50px) } 66% { transform: translate(-20px,20px) } }
+@keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+@keyframes eq-bar { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
+@keyframes scroll-left { to { transform: translateX(-50%) } }
+
+.marquee { display: flex; width: max-content; animation: scroll-left 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.marquee.reverse { animation-direction: reverse; }
+.marquee-wrap { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+
+/* Theme toggle circular reveal: disable the default cross-fade */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Nice defaults */
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: color-mix(in oklab, currentColor 18%, transparent); }
+:where(a, button, [role="button"], [tabindex]):focus-visible { outline: 2px solid color-mix(in oklab, currentColor 45%, transparent); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
