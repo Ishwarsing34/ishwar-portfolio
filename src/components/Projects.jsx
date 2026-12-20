@@ -1,127 +1,91 @@
-import { useEffect } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import BlurReveal from "./fx/BlurReveal";
-import Annotation from "./fx/Annotation";
-import ProjectShowcase from "./ProjectShowcase";
-import TechTag from "./TechTag";
+import BentoGrid from "./BentoGrid";
 import Footer from "./Footer";
 import { playSound } from "./fx/sound";
-import { projects, projectId } from "../data/projects";
+import { projects } from "../data/projects";
 
-const TYPE_LABEL = { fullstack: "Full stack", frontend: "Frontend" };
-
-function ProjectSection({ project, index }) {
-  return (
-    <section
-      id={projectId(project)}
-      data-project={projectId(project)}
-      className="group mx-auto flex min-h-[100svh] max-w-3xl snap-start flex-col justify-center gap-6 px-5 pt-12 pb-28"
-    >
-      <BlurReveal y={24}>
-        <a href={project.Website} target="_blank" rel="noopener noreferrer" onClick={() => playSound("click")} aria-label={`Open ${project.title}`}>
-          <ProjectShowcase project={project} className="transition-colors duration-500 group-hover:border-ink-3/60" />
-        </a>
-      </BlurReveal>
-
-      <BlurReveal stagger={0.07} className="flex flex-col gap-4">
-        <BlurReveal.Item className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
-          <span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-          <span aria-hidden className="h-px w-6 bg-line" />
-          <span>{TYPE_LABEL[project.type]}</span>
-        </BlurReveal.Item>
-
-        <BlurReveal.Item className="space-y-2">
-          <h2 className="font-serif text-4xl tracking-tight md:text-5xl">{project.title}</h2>
-          <div className="h-px w-24 bg-gradient-to-r from-ink to-transparent opacity-30" />
-        </BlurReveal.Item>
-
-        <BlurReveal.Item as="p" className="font-mono text-sm leading-relaxed text-ink-2">
-          {project.description}
-        </BlurReveal.Item>
-
-        <BlurReveal.Item className="flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <TechTag key={t}>{t}</TechTag>
-          ))}
-        </BlurReveal.Item>
-
-        <BlurReveal.Item className="flex items-center gap-8 pt-2 text-sm font-medium">
-          <a
-            href={project.Website}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playSound("click")}
-            className="group/l inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
-          >
-            Live preview
-            <ArrowUpRight size={15} className="transition-transform group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" />
-          </a>
-          <a
-            href={project.Git}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playSound("click")}
-            className="inline-flex items-center gap-1.5 text-ink-2 underline-offset-4 transition-colors hover:text-ink hover:underline"
-          >
-            <Github size={15} /> Source code
-          </a>
-        </BlurReveal.Item>
-      </BlurReveal>
-    </section>
-  );
-}
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "fullstack", label: "Full stack" },
+  { id: "frontend", label: "Frontend" },
+];
 
 function Projects() {
-  // gentle scroll-snap between project screens, and tell the dock which project is in view
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("snap-projects");
+  const [filter, setFilter] = useState("all");
+  const items = filter === "all" ? projects : projects.filter((p) => p.type === filter);
 
-    const sections = [...document.querySelectorAll("[data-project]")];
+  // tell the dock which tile is in view; follow /projects#project-x deep links
+  useEffect(() => {
     const obs = new IntersectionObserver(
-      (entries) => {
+      (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) window.dispatchEvent(new CustomEvent("project-active", { detail: e.target.dataset.project }));
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
+        }),
+      { rootMargin: "-40% 0px -40% 0px" }
     );
-    sections.forEach((s) => obs.observe(s));
-
-    // deep link: /projects#project-corsica
-    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-
+    const t = setTimeout(() => {
+      document.querySelectorAll("[data-project]").forEach((el) => obs.observe(el));
+      if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "center" });
+    }, 50);
     return () => {
-      root.classList.remove("snap-projects");
+      clearTimeout(t);
       obs.disconnect();
       window.dispatchEvent(new CustomEvent("project-active", { detail: null }));
     };
+  }, [filter]);
+
+  // dock tiles call this when the project is hidden by the current filter
+  useEffect(() => {
+    const show = () => setFilter("all");
+    window.addEventListener("projects-show-all", show);
+    return () => window.removeEventListener("projects-show-all", show);
   }, []);
 
   return (
-    <main>
-      <header className="relative flex min-h-[100svh] snap-start items-center justify-center px-5">
-        <BlurReveal onLoad stagger={0.1} className="max-w-xl pb-16 text-center">
-          <BlurReveal.Item as="h1" className="font-serif text-[54px] italic leading-none">
-            Projects
-          </BlurReveal.Item>
-          <BlurReveal.Item as="p" className="mt-5 text-lg font-light text-ink-2 sm:text-xl">
-            Building products. Shipping features.{" "}
-            <span className="font-medium text-ink">Watching ideas turn into something real.</span>
-          </BlurReveal.Item>
-        </BlurReveal>
+    <main className="mx-auto max-w-5xl px-5">
+      <BlurReveal onLoad stagger={0.08} as="header" className="pt-20 pb-8 sm:pt-28">
+        <BlurReveal.Item as="h1" className="font-serif text-5xl italic leading-none sm:text-6xl">
+          Projects
+        </BlurReveal.Item>
+        <BlurReveal.Item as="p" className="mt-4 max-w-xl text-lg font-light text-ink-2">
+          Building products. Shipping features.{" "}
+          <span className="font-medium text-ink">Watching ideas turn into something real.</span>
+        </BlurReveal.Item>
+        <BlurReveal.Item className="mt-8 flex items-center justify-between gap-4">
+          <div role="tablist" className="inline-flex rounded-lg border border-line bg-surface p-1">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              const count = f.id === "all" ? projects.length : projects.filter((p) => p.type === f.id).length;
+              return (
+                <button
+                  key={f.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    if (!active) playSound("click");
+                    setFilter(f.id);
+                  }}
+                  className={`relative rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? "text-bg" : "text-ink-2 hover:text-ink"}`}
+                >
+                  {active && (
+                    <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-md bg-ink" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
+                  )}
+                  <span className="relative">
+                    {f.label} <span className="font-mono text-[11px] opacity-60">{count}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3 sm:block">Hover a tile for details</span>
+        </BlurReveal.Item>
+      </BlurReveal>
 
-        {/* points at the project tiles in the dock */}
-        <Annotation direction="down" className="absolute bottom-20 left-1/2 hidden translate-x-[60%] text-ink sm:flex">
-          Jump to any project from the dock
-        </Annotation>
-      </header>
+      <BentoGrid items={items} />
 
-      {projects.map((p, i) => (
-        <ProjectSection key={p.title} project={p} index={i} />
-      ))}
-
-      <div className="mx-auto max-w-2xl snap-end px-5">
+      <div className="mx-auto max-w-2xl">
         <Footer />
       </div>
     </main>
