@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Lumora">
+  <defs>
+    <linearGradient id="lm-bg" x1="6" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="0.55" stop-color="#6D5AF0"/>
+      <stop offset="1" stop-color="#FB7185"/>
+    </linearGradient>
+    <radialGradient id="lm-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 14) rotate(130) scale(40)">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lm-wave" x1="10" y1="40" x2="54" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lm-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lm-glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- aurora ribbons -->
+  <path d="M10 44C18 44 20 30 28 30C36 30 36 40 44 38C49 36.8 51 30 54 26" stroke="url(#lm-wave)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 51C19 51 22 41 30 41C37 41 40 47 54 40" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- live point -->
+  <circle cx="54" cy="26" r="7" fill="#A3E635" fill-opacity="0.25"/>
+  <circle cx="54" cy="26" r="4" fill="#FFFFFF"/>
+</svg>

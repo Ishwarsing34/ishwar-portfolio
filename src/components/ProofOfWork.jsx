@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Section from "./Section";
-import BentoGrid from "./BentoGrid";
+import FeaturedProjects from "./FeaturedProjects";
 import SideProjects from "./SideProjects";
 import { playSound } from "./fx/sound";
 import { mainProjects, sideProjects } from "../data/projects";
 
-/** Home: featured projects as a bento (once there are any), then the side-project list. */
+/** Home: main projects as cards (once there are any), then the side-project list. */
 const ProofOfWork = () => (
   <Section label="Proof of work" title={mainProjects.length ? "Things I've built" : undefined}>
     {mainProjects.length > 0 && (
       <div className="mb-12">
-        <BentoGrid items={mainProjects.slice(0, 5)} />
+        <FeaturedProjects items={mainProjects} compact />
       </div>
     )}
     {sideProjects.length > 0 && <SideProjects items={sideProjects} />}
