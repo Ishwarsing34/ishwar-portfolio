@@ -60,10 +60,12 @@ const CurrentRole = () => (
             <path d={siTcs.path} />
           </svg>
         </span>
-        <p className="min-w-0 flex-1 text-sm font-medium leading-5">{current.company}</p>
-        <p className="flex shrink-0 items-center gap-2 text-sm text-ink-2">
-          <StatusDot color="bg-ok" /> {current.date}
-        </p>
+        <div className="min-w-0 flex-1 text-sm leading-5 sm:flex sm:items-center sm:justify-between sm:gap-4">
+          <p className="font-medium">{current.company}</p>
+          <p className="mt-0.5 flex items-center gap-2 text-ink-2 sm:mt-0">
+            <StatusDot color="bg-ok" /> {current.date}
+          </p>
+        </div>
       </div>
 
       <h4 className="mt-6 font-serif text-4xl leading-none tracking-tight sm:text-5xl">{current.title}</h4>
