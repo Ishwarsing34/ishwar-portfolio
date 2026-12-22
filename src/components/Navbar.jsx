@@ -7,7 +7,7 @@ import ThemeToggle from "./fx/ThemeToggle";
 import CommandPalette from "./fx/CommandPalette";
 import { playSound } from "./fx/sound";
 import { LINKS } from "../links";
-import { projects, projectId } from "../data/projects";
+import { projects, mainProjects, projectId } from "../data/projects";
 
 
 const Navbar = () => {
@@ -37,7 +37,8 @@ const Navbar = () => {
     setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
   };
 
-  const projectTiles = projects.map((p) => ({
+  // main projects only once there are any, so the dock stays narrow
+  const projectTiles = (mainProjects.length ? mainProjects : projects).map((p) => ({
     id: `tile-${p.title}`,
     label: p.title,
     icon: (

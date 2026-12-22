@@ -13,12 +13,72 @@ import shotInvoice from "../assets/shots/e-invoice.webp";
 import shotAuth from "../assets/shots/mern-auth.webp";
 import shotShort from "../assets/shots/short-me.webp";
 import shotSticky from "../assets/shots/sticky-notes.webp";
+import shotLevrix from "../assets/shots/levrix.webp";
+import shotBoardroom from "../assets/shots/boardroom.webp";
+import shotFlamethread from "../assets/shots/flamethread.webp";
+import shotLumora from "../assets/shots/lumora.webp";
+
+import logoLevrix from "../assets/logos/levrix.svg";
+import logoBoardroom from "../assets/logos/boardroom.svg";
+import logoFlamethread from "../assets/logos/flamethread.svg";
+import logoLumora from "../assets/logos/lumora.svg";
 
 /**
  * All projects. `featured: true` puts a project in the main Projects grid;
  * everything else is listed under "Mini / Side projects". Optional: `year`, `shot`.
  */
 export const projects = [
+  // ── Main projects ──
+  {
+    title: "Levrix",
+    type: "fullstack",
+    featured: true,
+    description:
+      "A real-time leveraged BTC trading platform. Go long or short with up to 100x leverage, set take-profit and stop-loss, and let the engine auto-liquidate under-margined positions. An API, a trading engine and a price poller talk over Redis Streams, with live prices from Backpack Exchange.",
+    tech: ["Next.js", "TypeScript", "Node.js", "Express", "Redis Streams", "PostgreSQL", "Prisma", "WebSockets", "Turborepo", "Docker"],
+    logo: logoLevrix,
+    shot: shotLevrix,
+    Git: "https://github.com/Ishwarsing34/LevRix",
+    Website: "https://levrix-one.vercel.app",
+  },
+  {
+    title: "Boardroom",
+    type: "fullstack",
+    featured: true,
+    description:
+      "A real-time collaborative whiteboard. Draw together with live cursors, chat in the room, jump on a video call with screen share, and replay any recorded session stroke by stroke. Redis pub/sub lets the WebSocket server scale across instances.",
+    tech: ["Next.js", "TypeScript", "Fabric.js", "WebSockets", "WebRTC", "Express", "Redis", "PostgreSQL", "Prisma", "Three.js", "GSAP"],
+    logo: logoBoardroom,
+    shot: shotBoardroom,
+    Git: "https://github.com/Ishwarsing34/Boardroom",
+    Website: "https://boardroom-beta-lemon.vercel.app",
+  },
+  {
+    title: "Flamethread",
+    type: "fullstack",
+    featured: true,
+    description:
+      "An AI Reddit profile roaster. Drop a username and it reads the public comment history, spots behaviour patterns and delivers a personalised roast through a chat-style story mode, falling back across AI providers and an archive source when Reddit is unavailable.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Hono", "Node.js", "MongoDB", "Gemini", "OpenRouter", "i18next"],
+    logo: logoFlamethread,
+    shot: shotFlamethread,
+    Git: "https://github.com/Ishwarsing34/flamethread",
+    Website: "https://flamethread.vercel.app",
+  },
+  {
+    title: "Lumora",
+    type: "fullstack",
+    featured: true,
+    description:
+      "Privacy-first, real-time web analytics you fully own. Cookieless visitor counting with a daily-rotating hash, live visitors, goals and custom events, Web Vitals, site-health checks, public share links and a stats API.",
+    tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "NextAuth", "Tailwind CSS", "Recharts", "Playwright", "Docker"],
+    logo: logoLumora,
+    shot: shotLumora,
+    Git: "https://github.com/Ishwarsing34/Lumora",
+    Website: "https://lumora-analytics.vercel.app",
+  },
+
+  // ── Mini / side projects ──
   {
     title: "Corsica",
     type: "frontend",

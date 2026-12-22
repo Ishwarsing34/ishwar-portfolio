@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Hammer } from "lucide-react";
 import BlurReveal from "./fx/BlurReveal";
-import BentoGrid from "./BentoGrid";
+import FeaturedProjects from "./FeaturedProjects";
 import SideProjects from "./SideProjects";
 import Footer from "./Footer";
 import { mainProjects, sideProjects } from "../data/projects";
@@ -53,7 +53,7 @@ function Projects() {
         </BlurReveal.Item>
       </BlurReveal>
 
-      <BlurReveal>{mainProjects.length ? <BentoGrid items={mainProjects} /> : <ComingSoon />}</BlurReveal>
+      <BlurReveal>{mainProjects.length ? <FeaturedProjects items={mainProjects} /> : <ComingSoon />}</BlurReveal>
 
       {sideProjects.length > 0 && (
         <BlurReveal className="mx-auto mt-16 max-w-2xl">
