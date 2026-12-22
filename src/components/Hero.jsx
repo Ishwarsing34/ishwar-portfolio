@@ -3,6 +3,7 @@ import { ArrowUpRight, CalendarDays } from "lucide-react";
 import BlurReveal from "./fx/BlurReveal";
 import GlowButton from "./fx/GlowButton";
 import { HeroChip, ChipStack } from "./fx/HeroChips";
+import VisitorCount from "./VisitorCount";
 import { playSound } from "./fx/sound";
 import { LINKS } from "../links";
 import { projects } from "../data/projects";
@@ -45,6 +46,10 @@ const Hero = () => {
           Get in touch
           <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
+      </BlurReveal.Item>
+
+      <BlurReveal.Item className="mt-6">
+        <VisitorCount />
       </BlurReveal.Item>
     </BlurReveal>
   );
