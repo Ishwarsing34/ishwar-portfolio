@@ -28,7 +28,7 @@ const groups = [
   },
   {
     label: "Backend",
-    items: [S("Node.js", siNodedotjs), S("Express", siExpress), S("FastAPI", siFastapi), S("WebSockets", siSocketdotio), S("Kafka", siApachekafka), S("RabbitMQ", siRabbitmq), S("BullMQ", ListOrdered)],
+    items: [S("Node.js", siNodedotjs), S("Express", siExpress), S("FastAPI", siFastapi), S("WebSockets", siSocketdotio), S("Redis Pub/Sub", siRedis), S("Kafka", siApachekafka), S("RabbitMQ", siRabbitmq), S("BullMQ", ListOrdered)],
   },
   {
     label: "Data & infra",

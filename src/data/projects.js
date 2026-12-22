@@ -47,7 +47,7 @@ export const projects = [
     featured: true,
     description:
       "A real-time collaborative whiteboard. Draw together with live cursors, chat in the room, jump on a video call with screen share, and replay any recorded session stroke by stroke. Redis pub/sub lets the WebSocket server scale across instances.",
-    tech: ["Next.js", "TypeScript", "Fabric.js", "WebSockets", "WebRTC", "Express", "Redis", "PostgreSQL", "Prisma", "Three.js", "GSAP"],
+    tech: ["Next.js", "TypeScript", "Fabric.js", "WebSockets", "Redis Pub/Sub", "WebRTC", "Express", "PostgreSQL", "Prisma", "Three.js", "GSAP"],
     logo: logoBoardroom,
     shot: shotBoardroom,
     Git: "https://github.com/Ishwarsing34/Boardroom",
