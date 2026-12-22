@@ -28,6 +28,11 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 @keyframes eq-bar { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
 @keyframes scroll-left { to { transform: translateX(-50%) } }
 
+/* Experience: a request travelling along the rail between product layers */
+@keyframes request-pulse { from { transform: translateX(-60%) } to { transform: translateX(100%) } }
+.request-pulse { background: linear-gradient(90deg, transparent, var(--ok) 50%, transparent 60%); animation: request-pulse 3.6s cubic-bezier(.45,0,.55,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .request-pulse { display: none; } }
+
 .marquee { display: flex; width: max-content; animation: scroll-left 30s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 .marquee.reverse { animation-direction: reverse; }

@@ -1,5 +1,5 @@
-import { siApachekafka, siC, siClaude, siCplusplus, siCursor, siDocker, siExpress, siFastapi, siFigma, siFramer, siGooglegemini, siHuggingface, siJavascript, siKubernetes, siLangchain, siLanggraph, siModelcontextprotocol, siMongodb, siMysql, siNextdotjs, siNodedotjs, siPostgresql, siPrisma, siPython, siRabbitmq, siReact, siRedis, siRedux, siSocketdotio, siSupabase, siTailwindcss, siTurborepo, siTypescript, siVercel, siVitest } from "simple-icons";
-import { Network, Shield, ShieldAlert, Sparkles, Workflow, Cloud, Database, ListOrdered } from "lucide-react";
+import { siApachekafka, siNginx, siNvidia, siC, siClaude, siCplusplus, siCursor, siDocker, siExpress, siFastapi, siFigma, siFramer, siGooglegemini, siHuggingface, siJavascript, siKubernetes, siLangchain, siLanggraph, siModelcontextprotocol, siMongodb, siMysql, siNextdotjs, siNodedotjs, siPostgresql, siPrisma, siPython, siRabbitmq, siReact, siRedis, siRedux, siSocketdotio, siSupabase, siTailwindcss, siTurborepo, siTypescript, siVercel, siVitest } from "simple-icons";
+import { Activity, Gauge, Network, Shield, ShieldAlert, Sparkles, Workflow, Cloud, Database, ListOrdered } from "lucide-react";
 import Section from "./Section";
 import BlurReveal from "./fx/BlurReveal";
 
@@ -17,11 +17,11 @@ const groups = [
     items: [
       S("LangChain", siLangchain), S("LangGraph", siLanggraph), S("RAG", Sparkles), S("Multi-agent systems", Workflow),
       S("MCP", siModelcontextprotocol), S("Vercel AI SDK", siVercel), S("OpenAI API", Sparkles), S("Gemini", siGooglegemini),
-      S("Hugging Face", siHuggingface), S("Pinecone", Database), S("FAISS", Database), S("LangSmith", Workflow),
+      S("Hugging Face", siHuggingface), S("Pinecone", Database), S("FAISS", Database), S("LangSmith", Workflow), S("Langfuse", Activity), S("Ragas", Gauge),
       S("LLM gateway", Network),
     ],
   },
-  { label: "AI safety", items: [S("Guardrails", Shield), S("PyRIT", ShieldAlert)] },
+  { label: "AI safety", items: [S("NeMo Guardrails", siNvidia), S("Guardrails", Shield), S("PyRIT", ShieldAlert)] },
   {
     label: "Frontend",
     items: [S("React", siReact), S("Next.js", siNextdotjs), S("Redux", siRedux), S("Tailwind CSS", siTailwindcss), S("Framer Motion", siFramer), S("React Native", siReact), S("Figma", siFigma)],
@@ -34,7 +34,7 @@ const groups = [
     label: "Data & infra",
     items: [
       S("PostgreSQL", siPostgresql), S("Prisma", siPrisma), S("MongoDB", siMongodb), S("Redis", siRedis), S("MySQL", siMysql),
-      S("Supabase", siSupabase), S("Docker", siDocker), S("Kubernetes", siKubernetes), S("Turborepo", siTurborepo),
+      S("Supabase", siSupabase), S("Docker", siDocker), S("Kubernetes", siKubernetes), S("Nginx", siNginx), S("Turborepo", siTurborepo),
       S("AWS", Cloud), S("Vercel", siVercel), S("Vitest", siVitest),
     ],
   },
