@@ -6,8 +6,10 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { initSound } from './components/fx/sound'
+import { loadVisits } from './data/visits'
 
 initSound()
+loadVisits()
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
