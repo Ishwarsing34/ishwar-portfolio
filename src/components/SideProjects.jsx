@@ -5,7 +5,6 @@ import TechTag from "./TechTag";
 import { playSound } from "./fx/sound";
 import { projectId } from "../data/projects";
 
-const TYPE_LABEL = { fullstack: "Full stack", frontend: "Frontend" };
 
 function Row({ project, open, onToggle }) {
   const id = projectId(project);
@@ -21,9 +20,7 @@ function Row({ project, open, onToggle }) {
         <span className="flex-1 text-[15px] font-medium transition-transform duration-200 group-hover:translate-x-0.5">
           {project.title}
         </span>
-        <span className="shrink-0 font-mono text-xs tabular-nums text-ink-3">
-          {project.year ?? TYPE_LABEL[project.type]}
-        </span>
+        {project.year && <span className="shrink-0 font-mono text-xs tabular-nums text-ink-3">{project.year}</span>}
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="text-ink-3 group-hover:text-ink">
           <ChevronDown size={16} />
         </motion.span>
