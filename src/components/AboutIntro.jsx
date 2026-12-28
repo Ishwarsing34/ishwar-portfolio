@@ -5,7 +5,7 @@ const AboutIntro = () => (
   <section id="about" className="py-12">
     <Label className="mb-2 text-ink-3">About</Label>
     <h2 className="text-balance font-serif text-3xl leading-snug tracking-tight sm:text-4xl">
-      AI and backend engineer building agentic systems and the distributed infrastructure that orchestrates them.
+      Applied AI engineer building agentic systems and the distributed backends that orchestrate them.
     </h2>
     <p className="mt-5 text-pretty text-[15px] leading-7 text-ink-2">
       Multi-agent workflows, RAG pipelines and MCP tooling on top. Event-driven services, message queues and

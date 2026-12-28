@@ -15,7 +15,7 @@ const Hero = () => {
   return (
     <BlurReveal onLoad stagger={0.08} as="header" className="flex flex-col items-center pt-20 pb-10 text-center sm:pt-28">
       <BlurReveal.Item className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
-        <span className="whitespace-nowrap">AI full stack engineer · 22</span>
+        <span className="whitespace-nowrap">Applied AI engineer · 22</span>
       </BlurReveal.Item>
 
       <BlurReveal.Item
