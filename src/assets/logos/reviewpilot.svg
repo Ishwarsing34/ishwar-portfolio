@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ReviewPilot">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#FF6900"/>
+  <!-- P from the "Pilot" half of the wordmark -->
+  <path fill="#0A0A0A" fill-rule="evenodd" d="M20 14H35A13 13 0 0 1 35 40H28.5V50H20ZM28.5 21.5V32.5H34.5A5.5 5.5 0 0 0 34.5 21.5Z"/>
+</svg>

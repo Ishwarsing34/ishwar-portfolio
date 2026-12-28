@@ -13,11 +13,13 @@ import shotInvoice from "../assets/shots/e-invoice.webp";
 import shotAuth from "../assets/shots/mern-auth.webp";
 import shotShort from "../assets/shots/short-me.webp";
 import shotSticky from "../assets/shots/sticky-notes.webp";
+import shotReviewPilot from "../assets/shots/reviewpilot.webp";
 import shotLevrix from "../assets/shots/levrix.webp";
 import shotBoardroom from "../assets/shots/boardroom.webp";
 import shotFlamethread from "../assets/shots/flamethread.webp";
 import shotLumora from "../assets/shots/lumora.webp";
 
+import logoReviewPilot from "../assets/logos/reviewpilot.svg";
 import logoLevrix from "../assets/logos/levrix.svg";
 import logoBoardroom from "../assets/logos/boardroom.svg";
 import logoFlamethread from "../assets/logos/flamethread.svg";
@@ -29,6 +31,18 @@ import logoLumora from "../assets/logos/lumora.svg";
  */
 export const projects = [
   // ── Main projects ──
+  {
+    title: "ReviewPilot",
+    type: "fullstack",
+    featured: true,
+    description:
+      "An AI code reviewer for GitHub pull requests. It comments on the exact lines that need attention, re-reviews only what changed on each push, and can block a merge on critical issues. BullMQ workers run the reviews with Gemini, Pinecone supplies context from the codebase, and a dashboard streams progress live.",
+    tech: ["TypeScript", "Gemini", "Vercel AI SDK", "Pinecone", "BullMQ", "Redis Pub/Sub", "SSE", "Express", "PostgreSQL", "Prisma", "Next.js", "Docker"],
+    logo: logoReviewPilot,
+    shot: shotReviewPilot,
+    Git: "https://github.com/Ishwarsing34/open-review",
+    Website: "https://reviewpilot-umber.vercel.app",
+  },
   {
     title: "Levrix",
     type: "fullstack",
