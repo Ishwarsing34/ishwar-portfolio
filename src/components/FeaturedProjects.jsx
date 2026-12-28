@@ -31,7 +31,7 @@ function Screen({ project }) {
             src={project.shot}
             alt={`${project.title} landing page`}
             loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
+            className="h-full w-full object-contain object-top"
           />
         ) : (
           <div className="grid h-full place-items-center">
@@ -52,7 +52,7 @@ function Card({ project, index, compact }) {
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, ease: EASE, delay: (index % 2) * 0.06 }}
-      className="group flex scroll-mt-24 flex-col"
+      className="flex scroll-mt-24 flex-col"
     >
       <Screen project={project} />
 
