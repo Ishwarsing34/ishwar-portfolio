@@ -7,15 +7,15 @@ import BlurReveal from "./fx/BlurReveal";
 import { StatusDot } from "./fx/Primitives";
 
 const current = {
-  title: "AI Full Stack Engineer",
+  title: "AI Engineer",
   company: "Tata Consultancy Services",
   date: "Apr 2026 – Present",
   summary:
-    "Engineering an EdTech platform for scholarship disbursement, the step where an award becomes money a student can use. When it works, students can focus on studying instead of chasing a payment, so I build for accuracy, clarity and trust at every layer.",
+    "Engineering the AI and backend systems of an EdTech platform for scholarship disbursement, the step where an award becomes money a student can use. My work sits mostly in the AI layer and the services that orchestrate it, built for accuracy, traceability and trust.",
   // the parts of the product, in the order a request passes through them
   layers: [
-    { icon: PanelsTopLeft, name: "Interface", body: "Clear screens for a process students depend on." },
-    { icon: Server, name: "Services", body: "APIs behind the scholarship disbursement flow." },
+    { icon: PanelsTopLeft, name: "Interface", body: "Thin, clear screens over the AI and backend." },
+    { icon: Server, name: "Backend", body: "APIs and services that run the disbursement flow." },
     { icon: BrainCircuit, name: "AI layer", body: "AI features built for work where mistakes matter." },
     { icon: Database, name: "Data", body: "Records that keep each scholarship traceable." },
   ],
