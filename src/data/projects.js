@@ -68,18 +68,6 @@ export const projects = [
     Website: "https://boardroom-beta-lemon.vercel.app",
   },
   {
-    title: "Flamethread",
-    type: "fullstack",
-    featured: true,
-    description:
-      "An AI Reddit profile roaster. Drop a username and it reads the public comment history, spots behaviour patterns and delivers a personalised roast through a chat-style story mode, falling back across AI providers and an archive source when Reddit is unavailable.",
-    tech: ["Next.js", "React", "Tailwind CSS", "Hono", "Node.js", "MongoDB", "Gemini", "OpenRouter", "i18next"],
-    logo: logoFlamethread,
-    shot: shotFlamethread,
-    Git: "https://github.com/Ishwarsing34/flamethread",
-    Website: "https://flamethread.vercel.app",
-  },
-  {
     title: "Lumora",
     type: "fullstack",
     featured: true,
@@ -93,6 +81,17 @@ export const projects = [
   },
 
   // ── Mini / side projects ──
+  {
+    title: "Flamethread",
+    type: "fullstack",
+    description:
+      "An AI Reddit profile roaster. Drop a username and it reads the public comment history, spots behaviour patterns and delivers a personalised roast through a chat-style story mode, falling back across AI providers and an archive source when Reddit is unavailable.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Hono", "Node.js", "MongoDB", "Gemini", "OpenRouter", "i18next"],
+    logo: logoFlamethread,
+    shot: shotFlamethread,
+    Git: "https://github.com/Ishwarsing34/flamethread",
+    Website: "https://flamethread.vercel.app",
+  },
   {
     title: "Corsica",
     type: "frontend",
