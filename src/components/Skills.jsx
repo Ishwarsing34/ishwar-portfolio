@@ -1,4 +1,4 @@
-import { siApachekafka, siNginx, siNvidia, siC, siClaude, siCplusplus, siCursor, siDocker, siExpress, siFastapi, siFigma, siFramer, siGooglegemini, siHuggingface, siJavascript, siKubernetes, siLangchain, siLanggraph, siModelcontextprotocol, siMongodb, siMysql, siNextdotjs, siNodedotjs, siPostgresql, siPrisma, siPython, siRabbitmq, siReact, siRedis, siRedux, siSocketdotio, siSupabase, siTailwindcss, siTurborepo, siTypescript, siVercel, siVitest } from "simple-icons";
+import { siApachekafka, siNginx, siNvidia, siC, siClaude, siCplusplus, siCursor, siDocker, siExpress, siFastapi, siFigma, siFramer, siGooglegemini, siHuggingface, siJavascript, siKubernetes, siLangchain, siLanggraph, siModelcontextprotocol, siMongodb, siMysql, siN8n, siNextdotjs, siNodedotjs, siPostgresql, siPrisma, siPython, siRabbitmq, siReact, siRedis, siRedux, siSocketdotio, siSupabase, siTailwindcss, siTurborepo, siTypescript, siVercel, siVitest } from "simple-icons";
 import { Activity, Gauge, Network, Shield, ShieldAlert, Sparkles, Workflow, Cloud, Database, ListOrdered } from "lucide-react";
 import Section from "./Section";
 import BlurReveal from "./fx/BlurReveal";
@@ -15,7 +15,7 @@ const groups = [
   {
     label: "AI / LLM",
     items: [
-      S("LangChain", siLangchain), S("LangGraph", siLanggraph), S("RAG", Sparkles), S("Multi-agent systems", Workflow),
+      S("LangChain", siLangchain), S("LangGraph", siLanggraph), S("RAG", Sparkles), S("Multi-agent systems", Workflow), S("n8n", siN8n),
       S("MCP", siModelcontextprotocol), S("Vercel AI SDK", siVercel), S("OpenAI API", Sparkles), S("Gemini", siGooglegemini),
       S("Hugging Face", siHuggingface), S("Pinecone", Database), S("FAISS", Database), S("LangSmith", Workflow), S("Langfuse", Activity), S("Ragas", Gauge),
       S("LLM gateway", Network),
